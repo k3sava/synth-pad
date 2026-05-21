@@ -1044,14 +1044,14 @@ function render() {
     ctx.fillRect(0, 0, W, H);
   }
 
-  // Scale guide lines
-  if (ids.length > 0) {
-    ctx.strokeStyle = 'rgba(120,180,255,.03)';
-    ctx.lineWidth = 1;
-    for (var si = 0; si < scale.freqs.length; si++) {
-      var sx = (si / (scale.freqs.length - 1)) * W;
-      ctx.beginPath(); ctx.moveTo(sx, 0); ctx.lineTo(sx, H); ctx.stroke();
-    }
+  // Scale guide lines — always drawn so the pad reads as a structured
+  // instrument at idle (not a blank void). Neutral alpha shows on any theme;
+  // brightens while playing.
+  ctx.strokeStyle = ids.length > 0 ? 'rgba(120,180,255,.06)' : 'rgba(128,128,128,.13)';
+  ctx.lineWidth = 1;
+  for (var si = 0; si < scale.freqs.length; si++) {
+    var sx = (si / (scale.freqs.length - 1)) * W;
+    ctx.beginPath(); ctx.moveTo(sx, 0); ctx.lineTo(sx, H); ctx.stroke();
   }
 
   // Frequency bars
